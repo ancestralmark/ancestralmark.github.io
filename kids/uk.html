@@ -24,14 +24,14 @@
 <meta property="og:locale" content="en_GB">
 <!-- poza care apare in WhatsApp, Messenger, Facebook. Fara ea linkul arata
      ca un link gol si lumea se fereste sa-l deschida. -->
-<meta property="og:image" content="https://ancestralmark.github.io/kids/share.jpg">
+<meta property="og:image" content="https://ancestralmark.github.io/kids/share-iarna.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ancestral Mark Kids">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ancestral Mark Kids">
 <meta name="twitter:description" content="Colouring books and colourful puzzles, mazes and activity books for curious little minds.">
-<meta name="twitter:image" content="https://ancestralmark.github.io/kids/share.jpg">
+<meta name="twitter:image" content="https://ancestralmark.github.io/kids/share-iarna.jpg">
 <!-- O singura culoare de bara. Doua etichete theme-color fara media query
      se bat intre ele si browserul o foloseste doar pe ultima. -->
 <meta name="theme-color" content="#2A5F8F">
@@ -409,6 +409,11 @@ small .sep{opacity:.42;padding:0 .3rem}
      vine in cateva secunde, iar pana atunci omul vedea un ecran negru.
      Acum vede frunzele cazand, iar fundalul si restul intra cand sunt gata. */
   .lf{animation:fall var(--d) linear var(--t) infinite}
+  /* fulgii care sclipesc: pulseaza din galben-auriu in alb-gheata */
+  .lf .gl{display:block}
+  .lf.tw .gl{animation:twk var(--tk) ease-in-out var(--t) infinite}
+  @keyframes twk{0%,100%{opacity:.6;filter:drop-shadow(0 0 3px rgba(255,205,90,.95)) drop-shadow(0 0 10px rgba(255,180,60,.65))}
+                   50%{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgba(190,225,255,1))}}
   .play .lf svg{transform-origin:50% 45%;
           animation:sway var(--sw) ease-in-out var(--t) infinite alternate}
   @keyframes fall{
@@ -873,7 +878,9 @@ footer{border-top-color:transparent}
       var o=(big?R(.85,1):R(.55,.9)).toFixed(2), h;
       if (k % 2){ h='<circle cx="50" cy="50" r="30" fill="#fff"/>'; }
       else { h=''; for (var q=0;q<6;q++) h+='<path transform="rotate('+(q*60)+' 50 50)" d="M50 50V7M50 24l-11-11M50 24l11-11M50 38l-7-7M50 38l7-7"/>'; }
-      s.innerHTML = '<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="'+o+'">'+h+'</svg>';
+      // unul din trei fulgi sclipeste (auriu -> alb-gheata)
+      if (k % 3 === 1){ s.className += " tw"; s.style.setProperty("--tk", R(1.4,2.8).toFixed(2)+"s"); }
+      s.innerHTML = '<i class="gl"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="'+o+'">'+h+'</svg></i>';
       return s;
     }
     // frunzele de intrare: pornesc din mijlocul caderii, ca ecranul sa fie
@@ -923,7 +930,7 @@ footer{border-top-color:transparent}
   function toast(t){ tst.textContent=t; tst.classList.add("on");
                      setTimeout(function(){tst.classList.remove("on")},2200); }
   btn.addEventListener("click", function(){
-    var data={ title:"Ancestral Mark Kids", text:"Take the challenge — no battery, no signal, just peace.", url:location.href };
+    var data={ title:"Ancestral Mark Kids", text:"Found something positive for little hands: unplug and colour one page. Keep your human touch. 🖍️", url:location.href };
     if (navigator.share) {                       // telefon: fereastra nativa
       navigator.share(data).catch(function(){});
     } else if (navigator.clipboard) {            // desktop: copiaza linkul
