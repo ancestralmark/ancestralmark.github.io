@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://ancestralmark.github.io/_img/share-iarna.jpg">
 <!-- O singura culoare de bara. Doua etichete theme-color fara media query
      se bat intre ele si browserul o foloseste doar pe ultima. -->
-<meta name="theme-color" content="#200305">
+<meta name="theme-color" content="#0A1724">
 
 <style>/* FONTURILE STAU PE SITE-UL NOSTRU, nu la Google.
    Doua motive. Unul legal: cand pagina cere un font de la Google, browserul
@@ -396,19 +396,19 @@ small .sep{opacity:.42;padding:0 .3rem}
      Acum vede frunzele cazand, iar fundalul si restul intra cand sunt gata. */
   .lf{animation:fall var(--d) linear var(--t) infinite}
   /* fulgii care sclipesc: unul din trei licare incet, cu o aura calda */
-  .lf .gl{display:block;filter:drop-shadow(0 0 3px rgba(225,240,255,.8))}
+  .lf .gl{display:block;filter:drop-shadow(0 0 4px rgba(225,240,255,.95)) drop-shadow(0 0 9px rgba(200,230,255,.5))}
   .lf.tw .gl{animation:twk var(--tk) ease-in-out var(--t) infinite}
-  @keyframes twk{0%,100%{opacity:.6;filter:drop-shadow(0 0 3px rgba(255,205,90,.95)) drop-shadow(0 0 10px rgba(255,180,60,.65))}
-                 50%{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px rgba(190,225,255,1))}}
+  @keyframes twk{0%,100%{opacity:.75;filter:drop-shadow(0 0 4px rgba(255,210,100,1)) drop-shadow(0 0 14px rgba(255,180,60,.85)) drop-shadow(0 0 24px rgba(255,170,50,.4))}
+                 50%{opacity:1;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px rgba(190,225,255,1)) drop-shadow(0 0 32px rgba(170,215,255,.6))}}
   .play .lf svg{transform-origin:50% 45%;
-          animation:sway var(--sw) ease-in-out var(--t) infinite alternate}
+          animation:sway var(--sw) cubic-bezier(.45,0,.55,1) var(--t) infinite alternate}
   @keyframes fall{
     0%{transform:translate3d(0,0,0);opacity:0}
     7%{opacity:.92}
     82%{opacity:.92}
     100%{transform:translate3d(var(--x),128vh,0);opacity:0}}
-  @keyframes sway{from{transform:rotate(var(--r0)) scaleX(1)}
-                  to{transform:rotate(var(--r1)) scaleX(.72)}}
+  @keyframes sway{from{transform:translateX(calc(var(--a) * -1)) rotate(var(--r0))}
+                  to{transform:translateX(var(--a)) rotate(var(--r1))}}
 }
 /* ORICE ECRAN LAT — telefon si tableta culcate, laptop, Mac, monitor.
    Verticala nu se atinge: conditia cere latimea mai mare decat inaltimea.
@@ -775,15 +775,15 @@ small .sep{opacity:.42;padding:0 .3rem}
       var s=document.createElement("span"); s.className="lf";
       // una din trei e mai mare = mai aproape de ochi, deci cade mai repede
       var big = (k % 3 === 0);
-      var dur = big ? R(6,8) : R(8,12);
+      var dur = (k % 9 === 4) ? R(12,15) : big ? R(26,32) : (k % 2 ? R(42,54) : R(34,42));
       // primele 8 pornesc din MIJLOCUL caderii (intarziere negativa), ca ecranul
       // sa fie deja plin de frunze din primul cadru, nu gol.
       var del = (dinMijloc) ? -R(0,1)*dur : R(0,4.5);
       s.style.cssText = "--l:"+R(1,95).toFixed(1)+"%;"
         + "--w:"+(big ? R(18,28) : (k % 2 ? R(7,11) : R(11,17))).toFixed(0)+"px;"
         + "--d:"+dur.toFixed(2)+"s;--t:"+del.toFixed(2)+"s;"
-        + "--x:"+R(-60,60).toFixed(0)+"px;--sw:"+R(1,1.9).toFixed(2)+"s;"
-        + "--r0:"+R(-30,30).toFixed(0)+"deg;--r1:"+R(40,160).toFixed(0)+"deg;";
+        + "--x:"+R(-70,70).toFixed(0)+"px;--sw:"+R(3.2,5.2).toFixed(2)+"s;--a:"+R(14,34).toFixed(0)+"px;"
+        + "--r0:"+R(-22,-8).toFixed(0)+"deg;--r1:"+R(8,22).toFixed(0)+"deg;";
       // unul din cinci e o steluta care sclipeste, restul fulgi
       var star = (k % 4 === 3), tw = star || (k % 2 === 1);
       if (tw){ s.className += " tw"; s.style.setProperty("--tk", R(1.2,2.6).toFixed(2)+"s"); }
