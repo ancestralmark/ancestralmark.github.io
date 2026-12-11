@@ -68,8 +68,8 @@
 
 
 :root{
-  --bg:#460F10; --deep:#200305; --blue:#AAD1ED; --orange:#F67F2C; --red:#BA2A1C;
-  --cream:#F5EDE6; --onblue:#491E1E; --onorange:#230A0A;
+  --bg:#0F2436; --deep:#0A1724; --blue:#AAD1ED; --orange:#F67F2C; --red:#BA2A1C;
+  --cream:#F5EDE6; --onblue:#12283C; --onorange:#230A0A;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -106,8 +106,8 @@ body{
 /* voal spre partea de jos: acolo imaginea are frunze deschise si textul
    nu s-ar mai citi. sta SUB continut, dar rama de frunze (z-index 3) ramane peste. */
 .leaf.t::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(to bottom,transparent 34%,#460F1073 54%,
-                             #460F10CC 74%,#460F10F2 100%)}
+  background:linear-gradient(to bottom,transparent 34%,#0F243673 54%,
+                             #0F2436CC 74%,#0F2436F2 100%)}
 
 /* acelasi fundal, dar DOAR rama de frunze — banda de sus si cea de jos —
    DEASUPRA continutului. continutul trece pe sub ele, nu peste. */
@@ -222,7 +222,7 @@ footer{margin-top:1.9rem;padding-top:1.3rem;
 .langbox{padding:0;max-width:min(92vw,33rem);width:100%;
   border-radius:1.4rem;overflow:hidden;
   border:1px solid rgba(255,255,255,.20);
-  background:rgba(42,6,8,.34);
+  background:rgba(8,22,38,.38);
   /* Panoul NU-si mai incetoseaza singur fundalul. Stratul de dedesubt
      (::backdrop) stinge deja pagina la 80% si o incetoseaza, deci blurul de
      36px al panoului nu mai avea ce incetosa — masurat, schimba imaginea cu
@@ -234,7 +234,7 @@ footer{margin-top:1.9rem;padding-top:1.3rem;
              0 26px 58px rgba(0,0,0,.6)}
 /* stingem pagina din spate INAINTE sa o incetoseze panoul, altfel iconitele
    colorate razbat prin sticla ca niste fantome */
-.langbox::backdrop{background:rgba(10,2,3,.80);backdrop-filter:blur(9px)}
+.langbox::backdrop{background:rgba(3,9,17,.80);backdrop-filter:blur(9px)}
 .langbox>div{background:transparent;border:0;border-radius:0;
   backdrop-filter:none;box-shadow:none}
 .langbox>.lbtop{padding:1rem 1.15rem .85rem}
@@ -396,10 +396,10 @@ small .sep{opacity:.42;padding:0 .3rem}
      Acum vede frunzele cazand, iar fundalul si restul intra cand sunt gata. */
   .lf{animation:fall var(--d) linear var(--t) infinite}
   /* fulgii care sclipesc: unul din trei licare incet, cu o aura calda */
-  .lf .gl{display:block;filter:drop-shadow(0 0 2px rgba(255,236,200,.55))}
+  .lf .gl{display:block;filter:drop-shadow(0 0 3px rgba(225,240,255,.8))}
   .lf.tw .gl{animation:twk var(--tk) ease-in-out var(--t) infinite}
-  @keyframes twk{0%,100%{opacity:.45;filter:drop-shadow(0 0 1px rgba(255,236,200,.4))}
-                 50%{opacity:1;filter:drop-shadow(0 0 7px rgba(255,240,205,.95))}}
+  @keyframes twk{0%,100%{opacity:.5;filter:drop-shadow(0 0 2px rgba(225,240,255,.5))}
+                 50%{opacity:1;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgba(190,225,255,.95))}}
   .play .lf svg{transform-origin:50% 45%;
           animation:sway var(--sw) ease-in-out var(--t) infinite alternate}
   @keyframes fall{
@@ -476,6 +476,24 @@ small .sep{opacity:.42;padding:0 .3rem}
   .sheet .pill img{width:2.15rem;height:2.15rem}
   .sheet .tt{font-size:1rem}
 }
+
+/* ============ CRACIUN, ECRAN CULCAT (PC, monitor, laptop, telefon/tableta intoarse) ============
+   Asezarea ramane cea obisnuita (mana fixa intr-o parte, lista in cealalta).
+   Se schimba doar fundalul: ghirlanda de sus si cea de jos se vad intregi, iar
+   lista trece pe sub ele. Pe monitoarele foarte late vine poza extra-lata
+   (aceeasi poza, cu oglindirea ei in stanga si dreapta), asezata dupa inaltime,
+   ca ghirlanda sa nu fie marita si taiata. */
+@media (min-aspect-ratio:1/1){
+  .leaf.t::after{background:linear-gradient(to bottom,transparent 30%,rgba(5,15,26,.35) 50%,transparent 72%)}
+  .leaf.b{--rama:linear-gradient(to bottom,#000 0,#000 15%,transparent 24%,transparent 70%,#000 80%);
+    -webkit-mask-image:var(--rama);mask-image:var(--rama)}
+  .list{padding:22vh 0 26vh}
+}
+@media (min-aspect-ratio:2/1){
+  .leaf{background-image:url("../_img/bg-xmas-ultra.jpg");background-size:auto 100%;background-position:center}
+}
+/* mana in varianta de iarna: alba, cu aura ca de gheata */
+.hand{filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(200,230,255,.9)) drop-shadow(0 0 16px rgba(170,215,255,.55))}
 </style>
 <script>
 /* Intrarea porneste cand imaginea de fundal a ajuns efectiv — nu dupa ceas.
@@ -739,7 +757,7 @@ small .sep{opacity:.42;padding:0 .3rem}
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches){
     var F=["M46.8 50.0L46.8 4.0L53.2 4.0L53.2 50.0zM48.1 31.0L38.6 20.8L42.3 17.3L51.9 27.6zM48.1 27.6L57.7 17.3L61.4 20.8L51.9 31.0zM48.1 19.5L41.3 12.2L45.1 8.7L51.9 16.1zM48.1 16.1L54.9 8.7L58.7 12.2L51.9 19.5zM48.4 47.2L88.2 24.2L91.4 29.8L51.6 52.8zM65.5 38.9L69.6 25.5L74.5 27.0L70.4 40.4zM68.5 37.2L82.1 40.3L81.0 45.3L67.4 42.1zM75.4 33.2L78.4 23.6L83.3 25.1L80.3 34.6zM78.5 31.4L88.2 33.7L87.1 38.6L77.3 36.4zM51.6 47.2L91.4 70.2L88.2 75.8L48.4 52.8zM67.4 57.9L81.0 54.7L82.1 59.7L68.5 62.8zM70.4 59.6L74.5 73.0L69.6 74.5L65.5 61.1zM77.3 63.6L87.1 61.4L88.2 66.3L78.5 68.6zM80.3 65.4L83.3 74.9L78.4 76.4L75.4 66.8zM53.2 50.0L53.2 96.0L46.8 96.0L46.8 50.0zM51.9 69.0L61.4 79.2L57.7 82.7L48.1 72.4zM51.9 72.4L42.3 82.7L38.6 79.2L48.1 69.0zM51.9 80.5L58.7 87.8L54.9 91.3L48.1 83.9zM51.9 83.9L45.1 91.3L41.3 87.8L48.1 80.5zM51.6 52.8L11.8 75.8L8.6 70.2L48.4 47.2zM34.5 61.1L30.4 74.5L25.5 73.0L29.6 59.6zM31.5 62.8L17.9 59.7L19.0 54.7L32.6 57.9zM24.6 66.8L21.6 76.4L16.7 74.9L19.7 65.4zM21.5 68.6L11.8 66.3L12.9 61.4L22.7 63.6zM48.4 52.8L8.6 29.8L11.8 24.2L51.6 47.2zM32.6 42.1L19.0 45.3L17.9 40.3L31.5 37.2zM29.6 40.4L25.5 27.0L30.4 25.5L34.5 38.9zM22.7 36.4L12.9 38.6L11.8 33.7L21.5 31.4zM19.7 34.6L16.7 25.1L21.6 23.6L24.6 33.2z",
              "M46.0 50.0L46.0 6.0L54.0 6.0L54.0 50.0zM48.0 28.3L35.5 18.4L39.5 13.3L52.0 23.3zM48.0 23.3L60.5 13.3L64.5 18.4L52.0 28.3zM48.0 46.5L86.1 24.5L90.1 31.5L52.0 53.5zM67.8 37.4L70.1 21.6L76.5 22.5L74.1 38.4zM72.1 34.9L87.0 40.8L84.7 46.8L69.8 40.9zM52.0 46.5L90.1 68.5L86.1 75.5L48.0 53.5zM69.8 59.1L84.7 53.2L87.0 59.2L72.1 65.1zM74.1 61.6L76.5 77.5L70.1 78.4L67.8 62.6zM54.0 50.0L54.0 94.0L46.0 94.0L46.0 50.0zM52.0 71.7L64.5 81.6L60.5 86.7L48.0 76.7zM52.0 76.7L39.5 86.7L35.5 81.6L48.0 71.7zM52.0 53.5L13.9 75.5L9.9 68.5L48.0 46.5zM32.2 62.6L29.9 78.4L23.5 77.5L25.9 61.6zM27.9 65.1L13.0 59.2L15.3 53.2L30.2 59.1zM48.0 53.5L9.9 31.5L13.9 24.5L52.0 46.5zM30.2 40.9L15.3 46.8L13.0 40.8L27.9 34.9zM25.9 38.4L23.5 22.5L29.9 21.6L32.2 37.4z"];
-    var C=["#FFFFFF","#FBEFD9","#EBC27C","#F4CFCF"];
+    var C=["#FFFFFF","#FFFFFF","#DDEFFF","#C9DCEC"];
     function R(a,b){ return a+Math.random()*(b-a); }
     // Stratul se sterge dupa intrare, deci cand il cerem din nou (la schimbarea
     // limbii) il facem la loc.
@@ -767,15 +785,15 @@ small .sep{opacity:.42;padding:0 .3rem}
         + "--x:"+R(-60,60).toFixed(0)+"px;--sw:"+R(1,1.9).toFixed(2)+"s;"
         + "--r0:"+R(-30,30).toFixed(0)+"deg;--r1:"+R(40,160).toFixed(0)+"deg;";
       // unul din cinci e o steluta care sclipeste, restul fulgi
-      var star = (k % 5 === 4), tw = star || (k % 3 === 1);
+      var star = (k % 4 === 3), tw = star || (k % 2 === 1);
       if (tw){ s.className += " tw"; s.style.setProperty("--tk", R(1.2,2.6).toFixed(2)+"s"); }
-      s.innerHTML = '<i class="gl"><svg viewBox="0 0 100 100" fill="'+(star ? "#FFF3D6" : C[(Math.random()*4)|0])+'"><path d="'
+      s.innerHTML = '<i class="gl"><svg viewBox="0 0 100 100" fill="'+(star ? "#FFFFFF" : C[(Math.random()*4)|0])+'"><path d="'
                   + (star ? "M50 4L56 44 96 50 56 56 50 96 44 56 4 50 44 44z" : F[(Math.random()*2)|0]) + '"/></svg></i>';
       return s;
     }
     // frunzele de intrare: pornesc din mijlocul caderii, ca ecranul sa fie
     // plin din primul cadru
-    window.__frunze(innerWidth<700?26:40, true);
+    window.__frunze(innerWidth<700?42:70, true);
     setTimeout(function(){
       var f=document.getElementById("fall");
     }, 10000);
