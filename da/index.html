@@ -101,7 +101,7 @@ body{
      se retrage. "lvh" inseamna inaltimea ecranului CU barele ascunse, deci
      fundalul acopera si zona care apare abia atunci. */
   height:100vh;height:100lvh;
-  background:url("../_img/bg.jpg") no-repeat center center;background-size:cover}
+  background:url("../_img/bg-xmas.jpg") no-repeat center center;background-size:cover}
 
 /* voal spre partea de jos: acolo imaginea are frunze deschise si textul
    nu s-ar mai citi. sta SUB continut, dar rama de frunze (z-index 3) ramane peste. */
@@ -119,7 +119,7 @@ body{
    Primesc poza lor, orizontala, cu frunze pe toata latimea. Browserul o descarca
    DOAR daca ecranul e lat — pe telefon vertical nu se atinge de ea. */
 @media (min-aspect-ratio:4/5){
-  .leaf{background-image:url("../_img/bg-wide.jpg")}
+  .leaf{background-image:url("../_img/bg-xmas-wide.jpg")}
 }
 
 /* ECRANE MARI (tableta, laptop, monitor). Totul e in rem, deci o singura cifra
@@ -394,7 +394,12 @@ small .sep{opacity:.42;padding:0 .3rem}
   /* frunzele cad IMEDIAT, nu asteapta poza de fundal. Pe internet slab poza
      vine in cateva secunde, iar pana atunci omul vedea un ecran negru.
      Acum vede frunzele cazand, iar fundalul si restul intra cand sunt gata. */
-  .lf{animation:fall var(--d) linear var(--t) forwards}
+  .lf{animation:fall var(--d) linear var(--t) infinite}
+  /* fulgii care sclipesc: unul din trei licare incet, cu o aura calda */
+  .lf .gl{display:block;filter:drop-shadow(0 0 2px rgba(255,236,200,.55))}
+  .lf.tw .gl{animation:twk var(--tk) ease-in-out var(--t) infinite}
+  @keyframes twk{0%,100%{opacity:.45;filter:drop-shadow(0 0 1px rgba(255,236,200,.4))}
+                 50%{opacity:1;filter:drop-shadow(0 0 7px rgba(255,240,205,.95))}}
   .play .lf svg{transform-origin:50% 45%;
           animation:sway var(--sw) ease-in-out var(--t) infinite alternate}
   @keyframes fall{
@@ -484,7 +489,7 @@ small .sep{opacity:.42;padding:0 .3rem}
   i.onload = go; i.onerror = go;
   /* aceeasi conditie ca in CSS, ca sa nu descarce poza pe care n-o foloseste */
   i.src = matchMedia("(min-aspect-ratio: 4/5)").matches
-        ? "../_img/bg-wide.jpg" : "../_img/bg.jpg";
+        ? "../_img/bg-xmas-wide.jpg" : "../_img/bg-xmas.jpg";
   setTimeout(go, 2600);
 })(document);
 </script>
@@ -736,9 +741,9 @@ small .sep{opacity:.42;padding:0 .3rem}
 
   // frunzele de intrare: cad o singura data, apoi stratul dispare complet
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches){
-    var F=["M50 3c3 10 5 18 9 24 5-2 10-5 14-9-1 7-2 13-4 19 7-1 14-3 21-6-4 6-9 11-14 15 5 3 11 5 17 6-7 4-14 7-21 8 3 5 6 10 10 14-8 0-15-1-22-4 0 6 1 12 3 18-6-4-11-8-15-13-2 8-3 16-3 24h-4c0-8-1-16-3-24-4 5-9 9-15 13 2-6 3-12 3-18-7 3-14 4-22 4 4-4 7-9 10-14-7-1-14-4-21-8 6-1 12-3 17-6-5-4-10-9-14-15 7 3 14 5 21 6-2-6-3-12-4-19 4 4 9 7 14 9 4-6 6-14 9-24z",
-             "M50 2c26 20 38 50 2 95-1 1-3 1-4 0C12 52 24 22 50 2z"];
-    var C=["#F67F2C","#BA2A1C","#E8A33C","#D1552A"];
+    var F=["M46.8 50.0L46.8 4.0L53.2 4.0L53.2 50.0zM48.1 31.0L38.6 20.8L42.3 17.3L51.9 27.6zM48.1 27.6L57.7 17.3L61.4 20.8L51.9 31.0zM48.1 19.5L41.3 12.2L45.1 8.7L51.9 16.1zM48.1 16.1L54.9 8.7L58.7 12.2L51.9 19.5zM48.4 47.2L88.2 24.2L91.4 29.8L51.6 52.8zM65.5 38.9L69.6 25.5L74.5 27.0L70.4 40.4zM68.5 37.2L82.1 40.3L81.0 45.3L67.4 42.1zM75.4 33.2L78.4 23.6L83.3 25.1L80.3 34.6zM78.5 31.4L88.2 33.7L87.1 38.6L77.3 36.4zM51.6 47.2L91.4 70.2L88.2 75.8L48.4 52.8zM67.4 57.9L81.0 54.7L82.1 59.7L68.5 62.8zM70.4 59.6L74.5 73.0L69.6 74.5L65.5 61.1zM77.3 63.6L87.1 61.4L88.2 66.3L78.5 68.6zM80.3 65.4L83.3 74.9L78.4 76.4L75.4 66.8zM53.2 50.0L53.2 96.0L46.8 96.0L46.8 50.0zM51.9 69.0L61.4 79.2L57.7 82.7L48.1 72.4zM51.9 72.4L42.3 82.7L38.6 79.2L48.1 69.0zM51.9 80.5L58.7 87.8L54.9 91.3L48.1 83.9zM51.9 83.9L45.1 91.3L41.3 87.8L48.1 80.5zM51.6 52.8L11.8 75.8L8.6 70.2L48.4 47.2zM34.5 61.1L30.4 74.5L25.5 73.0L29.6 59.6zM31.5 62.8L17.9 59.7L19.0 54.7L32.6 57.9zM24.6 66.8L21.6 76.4L16.7 74.9L19.7 65.4zM21.5 68.6L11.8 66.3L12.9 61.4L22.7 63.6zM48.4 52.8L8.6 29.8L11.8 24.2L51.6 47.2zM32.6 42.1L19.0 45.3L17.9 40.3L31.5 37.2zM29.6 40.4L25.5 27.0L30.4 25.5L34.5 38.9zM22.7 36.4L12.9 38.6L11.8 33.7L21.5 31.4zM19.7 34.6L16.7 25.1L21.6 23.6L24.6 33.2z",
+             "M46.0 50.0L46.0 6.0L54.0 6.0L54.0 50.0zM48.0 28.3L35.5 18.4L39.5 13.3L52.0 23.3zM48.0 23.3L60.5 13.3L64.5 18.4L52.0 28.3zM48.0 46.5L86.1 24.5L90.1 31.5L52.0 53.5zM67.8 37.4L70.1 21.6L76.5 22.5L74.1 38.4zM72.1 34.9L87.0 40.8L84.7 46.8L69.8 40.9zM52.0 46.5L90.1 68.5L86.1 75.5L48.0 53.5zM69.8 59.1L84.7 53.2L87.0 59.2L72.1 65.1zM74.1 61.6L76.5 77.5L70.1 78.4L67.8 62.6zM54.0 50.0L54.0 94.0L46.0 94.0L46.0 50.0zM52.0 71.7L64.5 81.6L60.5 86.7L48.0 76.7zM52.0 76.7L39.5 86.7L35.5 81.6L48.0 71.7zM52.0 53.5L13.9 75.5L9.9 68.5L48.0 46.5zM32.2 62.6L29.9 78.4L23.5 77.5L25.9 61.6zM27.9 65.1L13.0 59.2L15.3 53.2L30.2 59.1zM48.0 53.5L9.9 31.5L13.9 24.5L52.0 46.5zM30.2 40.9L15.3 46.8L13.0 40.8L27.9 34.9zM25.9 38.4L23.5 22.5L29.9 21.6L32.2 37.4z"];
+    var C=["#FFFFFF","#FBEFD9","#EBC27C","#F4CFCF"];
     function R(a,b){ return a+Math.random()*(b-a); }
     // Stratul se sterge dupa intrare, deci cand il cerem din nou (la schimbarea
     // limbii) il facem la loc.
@@ -756,25 +761,27 @@ small .sep{opacity:.42;padding:0 .3rem}
       var s=document.createElement("span"); s.className="lf";
       // una din trei e mai mare = mai aproape de ochi, deci cade mai repede
       var big = (k % 3 === 0);
-      var dur = big ? R(2.6,3.6) : R(3.4,5.2);
+      var dur = big ? R(6,8) : R(8,12);
       // primele 8 pornesc din MIJLOCUL caderii (intarziere negativa), ca ecranul
       // sa fie deja plin de frunze din primul cadru, nu gol.
-      var del = (dinMijloc && k < 8) ? -R(.28,.78)*dur : R(0,1.4);
+      var del = (dinMijloc) ? -R(0,1)*dur : R(0,4.5);
       s.style.cssText = "--l:"+R(1,95).toFixed(1)+"%;"
-        + "--w:"+(big ? R(24,38) : R(12,22)).toFixed(0)+"px;"
+        + "--w:"+(big ? R(18,28) : (k % 2 ? R(7,11) : R(11,17))).toFixed(0)+"px;"
         + "--d:"+dur.toFixed(2)+"s;--t:"+del.toFixed(2)+"s;"
         + "--x:"+R(-60,60).toFixed(0)+"px;--sw:"+R(1,1.9).toFixed(2)+"s;"
         + "--r0:"+R(-30,30).toFixed(0)+"deg;--r1:"+R(40,160).toFixed(0)+"deg;";
-      s.innerHTML = '<svg viewBox="0 0 100 100" fill="'+C[(Math.random()*4)|0]+'"><path d="'
-                  + F[(Math.random()*2)|0] + '"/></svg>';
+      // unul din cinci e o steluta care sclipeste, restul fulgi
+      var star = (k % 5 === 4), tw = star || (k % 3 === 1);
+      if (tw){ s.className += " tw"; s.style.setProperty("--tk", R(1.2,2.6).toFixed(2)+"s"); }
+      s.innerHTML = '<i class="gl"><svg viewBox="0 0 100 100" fill="'+(star ? "#FFF3D6" : C[(Math.random()*4)|0])+'"><path d="'
+                  + (star ? "M50 4L56 44 96 50 56 56 50 96 44 56 4 50 44 44z" : F[(Math.random()*2)|0]) + '"/></svg></i>';
       return s;
     }
     // frunzele de intrare: pornesc din mijlocul caderii, ca ecranul sa fie
     // plin din primul cadru
-    window.__frunze(24, true);
+    window.__frunze(innerWidth<700?26:40, true);
     setTimeout(function(){
       var f=document.getElementById("fall");
-      if (f && f.parentNode) f.parentNode.removeChild(f);
     }, 10000);
   }
 
