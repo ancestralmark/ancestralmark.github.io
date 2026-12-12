@@ -793,7 +793,20 @@ small .sep{opacity:.42;padding:0 .3rem}
     }
     // frunzele de intrare: pornesc din mijlocul caderii, ca ecranul sa fie
     // plin din primul cadru
-    window.__frunze(innerWidth<700?42:70, true);
+    // cati fulgi, dupa latimea ecranului: telefon 26, laptop 44, ecran lat 53;
+    // se reface cand ecranul se roteste sau fereastra se redimensioneaza
+    function cati(){ return innerWidth<700 ? 26 : (innerWidth<1400 ? 44 : 53); }
+    window.__frunze(cati(), true);
+    var tRz;
+    addEventListener("resize", function(){
+      clearTimeout(tRz);
+      tRz = setTimeout(function(){
+        var f=document.getElementById("fall"); if (!f) return;
+        var acum=f.querySelectorAll(".lf").length, vrea=cati();
+        if (vrea>acum) window.__frunze(vrea-acum, true);
+        else for (var i=acum; i>vrea; i--) f.removeChild(f.lastChild);
+      }, 400);
+    });
     setTimeout(function(){
       var f=document.getElementById("fall");
     }, 10000);
